@@ -1,0 +1,21 @@
+CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240=y
+
+# Включаем внешнюю оперативную память Octal PSRAM (8 MB)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_BOOT_INIT=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# Указываем реальный размер Flash-памяти (16 MB)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# 1. Синхронизируем частоту Flash с частотой PSRAM (80 MHz)
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# 2. Переносим код прошивки и константы в PSRAM. 
+# Это освободит критически важную внутреннюю память чипа (~512 КБ),
+# которая нужна для прерываний, Wi-Fi и Bluetooth.
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
+CONFIG_SPIRAM_RODATA=y
